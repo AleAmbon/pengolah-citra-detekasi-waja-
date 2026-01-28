@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webcam AI Detector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>AI Vision Pro</h1>
+        <p class="subtitle">Real-time object detection and webcam streaming</p>
+      </header>
+
+      <div class="video-wrapper">
+        <img
+          id="video-feed"
+          src="{{ url_for('video_feed') }}"
+          alt="Video Stream"
+        />
+      </div>
+
+      <div class="status-indicator">
+        <span class="dot"></span>
+        <span id="status-text">Live System Online</span>
+      </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="capture-btn">Capture Photo</button>
+            <button class="btn btn-secondary" onclick="location.reload()">Refresh</button>
+        </div>
+
+        <div id="capture-result" style="margin-top: 2rem; display: none; text-align: center;">
+            <p style="margin-bottom: 1rem; color: #10b981;">Photo Captured successfully!</p>
+            <img id="last-capture" src="" style="width: 100%; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div style="margin-top: 1rem;">
+                <a id="download-link" href="#" download class="btn btn-primary" style="text-decoration: none; display: inline-block;">Download Photo</a>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
